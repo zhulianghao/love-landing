@@ -41,7 +41,7 @@
   ::selection { background: rgba(243, 210, 164, .55); color: var(--umber); }
   :focus-visible { outline: 2px solid rgba(255, 248, 232, .95); outline-offset: 4px; border-radius: 4px; }
 
-  /* ---------- Fixed stage: light, gauze, motifs ---------- */
+  /* ---------- Fixed stage: warm-white light, dreamy garden, motifs ---------- */
   .stage {
     position: fixed;
     inset: 0;
@@ -49,9 +49,9 @@
     overflow: hidden;
     pointer-events: none;
     background:
-      radial-gradient(75% 60% at 18% 10%, rgba(255, 253, 248, .9), transparent 62%),
-      radial-gradient(60% 55% at 82% 80%, rgba(236, 224, 206, .55), transparent 65%),
-      linear-gradient(160deg, #f8f4ec, #f1ebe0 55%, #f6f1e8);
+      radial-gradient(75% 60% at 18% 10%, rgba(255, 253, 248, .95), transparent 62%),
+      radial-gradient(60% 55% at 82% 80%, rgba(240, 226, 214, .5), transparent 65%),
+      linear-gradient(160deg, #f9f5ee, #f1ebdf 55%, #f7f2ea);
   }
   #light {
     position: absolute;
@@ -62,42 +62,202 @@
   }
   html.no-webgl #light { display: none; }
 
-  .fabric {
+  /* Layered storybook meadow — pastel hills, meadow, pinwheels (scroll parallax) */
+  .landscape {
     position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: var(--w);
-    height: var(--h);
-    opacity: var(--fo, .55);
-    transform: translate(-50%, -50%) translate3d(calc(var(--fx, 0) * 1px), calc(var(--fy, 0) * 1px), 0) rotate(var(--rot, 0deg));
+    inset: 0;
+    will-change: filter;
+  }
+  .landscape > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .landscape .layer { will-change: transform; }
+  .sun-core {
+    transform-origin: 878px 182px;
+    animation: sunBreathe 9s ease-in-out infinite alternate;
+  }
+  @keyframes sunBreathe {
+    from { transform: scale(.97); opacity: .9; }
+    to { transform: scale(1.04); opacity: 1; }
+  }
+  .cloud { animation: cloudDrift 44s ease-in-out infinite alternate; }
+  .cloud-2 { animation-duration: 58s; animation-delay: -14s; }
+  .cloud-3 { animation-duration: 50s; animation-delay: -28s; }
+  @keyframes cloudDrift {
+    from { transform: translateX(-26px); }
+    to { transform: translateX(30px); }
+  }
+  .pw-head {
+    transform-origin: 0 0;
+    animation: pwSpin var(--pw-d, 16s) linear infinite;
+  }
+  @keyframes pwSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .scene-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+      radial-gradient(46% 40% at 61% 19%, rgba(255, 248, 234, .95), rgba(255, 240, 214, 0) 70%),
+      radial-gradient(72% 56% at 50% 80%, rgba(255, 238, 214, .6), rgba(255, 238, 214, 0) 72%);
+    will-change: opacity;
+  }
+  .scene-veil {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(180deg, #fcf9f3 0%, #f8f3ea 55%, #f4eee4 100%);
+    will-change: opacity;
+  }
+
+  /* Soft-focus foreground botanicals in the corners */
+  .fg {
+    position: absolute;
+    bottom: -2.5%;
+    width: clamp(200px, 27vw, 430px);
+    aspect-ratio: 1;
+    opacity: .95;
+    filter: blur(1.3px) drop-shadow(0 14px 24px rgba(104, 122, 90, .14));
     will-change: transform;
   }
-  .fabric i {
+  .fg svg {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    filter: blur(46px);
-    animation: breathe 14s ease-in-out infinite alternate;
-    will-change: transform, opacity;
+    overflow: visible;
+    transform-origin: 50% 100%;
+    animation: fgSway 12s ease-in-out infinite alternate;
   }
-  .fabric-1 i {
-    background: linear-gradient(112deg, rgba(255, 253, 247, .85), rgba(255, 249, 238, .35) 52%, rgba(255, 249, 238, 0) 78%);
+  .fg-right svg { animation-duration: 14s; animation-delay: -5s; }
+  @keyframes fgSway {
+    from { transform: rotate(-1.1deg) translateY(0); }
+    to { transform: rotate(1.2deg) translateY(-6px); }
   }
-  .fabric-2 i {
-    background: radial-gradient(circle at 38% 32%, rgba(214, 194, 168, .30), rgba(214, 194, 168, .12) 48%, transparent 72%);
+  .fg-left { left: -4%; }
+  .fg-right { right: -3.5%; bottom: -3.5%; }
+
+  /* Butterflies, petals, sparkles, floating light */
+  .sky-life {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
   }
-  .fabric-3 i {
-    background: linear-gradient(170deg, rgba(255, 250, 240, .6), rgba(250, 243, 232, .22) 60%, transparent);
-    animation-duration: 17s;
-    animation-delay: -5s;
+  .butterfly {
+    position: absolute;
+    width: 40px;
+    height: 30px;
+    opacity: .95;
+    will-change: transform;
   }
-  @keyframes breathe {
-    from { transform: scale(.96) rotate(-2deg); opacity: .78; }
-    to { transform: scale(1.06) rotate(2.5deg); opacity: 1; }
+  .butterfly svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 4px 6px rgba(120, 95, 80, .16));
+  }
+  .butterfly .wing {
+    transform-box: fill-box;
+    animation: wingFlap .58s ease-in-out infinite alternate;
+  }
+  .butterfly .wing-l { transform-origin: 100% 50%; }
+  .butterfly .wing-r { transform-origin: 0% 50%; }
+  @keyframes wingFlap {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(.34); }
+  }
+  .bf-1 { left: 15%; top: 31%; animation: flutterA 25s ease-in-out infinite alternate; }
+  .bf-2 { left: 77%; top: 39%; animation: flutterB 29s ease-in-out infinite alternate; }
+  .bf-3 { left: 67%; top: 17%; width: 27px; height: 21px; opacity: .82; animation: flutterC 21s ease-in-out infinite alternate; }
+  @keyframes flutterA {
+    0% { transform: translate(0, 0) rotate(-8deg); }
+    30% { transform: translate(70px, -46px) rotate(7deg); }
+    65% { transform: translate(150px, 12px) rotate(-5deg); }
+    100% { transform: translate(220px, -58px) rotate(8deg); }
+  }
+  @keyframes flutterB {
+    0% { transform: translate(0, 0) rotate(6deg); }
+    35% { transform: translate(-84px, -38px) rotate(-7deg); }
+    70% { transform: translate(-150px, 18px) rotate(5deg); }
+    100% { transform: translate(-210px, -44px) rotate(-6deg); }
+  }
+  @keyframes flutterC {
+    0% { transform: translate(0, 0) rotate(-4deg); }
+    50% { transform: translate(-46px, 30px) rotate(8deg); }
+    100% { transform: translate(24px, -20px) rotate(-6deg); }
   }
 
-  /* Love motifs — light taking shape, never hard outlines */
+  .sparkle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s, 12px);
+    height: var(--s, 12px);
+    color: #e7b25f;
+    opacity: 0;
+    animation: twinkle var(--d, 4.5s) ease-in-out var(--dl, 0s) infinite alternate;
+    will-change: transform, opacity;
+  }
+  .sparkle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 6px rgba(255, 233, 190, .95));
+  }
+  @keyframes twinkle {
+    0% { opacity: 0; transform: scale(.5) rotate(0deg); }
+    45% { opacity: .9; transform: scale(1) rotate(16deg); }
+    100% { opacity: .15; transform: scale(.72) rotate(38deg); }
+  }
+
+  .bokeh {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s, 36px);
+    height: var(--s, 36px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, rgba(255, 253, 246, .95), rgba(255, 242, 216, .38) 46%, rgba(255, 242, 216, 0) 72%);
+    filter: blur(2px);
+    opacity: var(--o, .55);
+    animation: floaty var(--d, 14s) ease-in-out var(--dl, 0s) infinite alternate;
+    will-change: transform;
+  }
+  @keyframes floaty {
+    from { transform: translate(0, 0) scale(.9); }
+    to { transform: translate(var(--dx, 14px), var(--dy, -22px)) scale(1.1); }
+  }
+
+  .petal {
+    position: absolute;
+    left: var(--x);
+    top: -6vh;
+    width: var(--s, 10px);
+    height: calc(var(--s, 10px) * .72);
+    border-radius: 70% 30% 60% 40% / 60% 50% 50% 40%;
+    background: var(--c, #f8d7c4);
+    opacity: 0;
+    animation: petalFall var(--d, 20s) linear var(--dl, 0s) infinite;
+    filter: drop-shadow(0 2px 3px rgba(160, 120, 100, .14));
+    will-change: transform, opacity;
+  }
+  @keyframes petalFall {
+    0% { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
+    8% { opacity: var(--o, .72); }
+    50% { transform: translate3d(calc(var(--sw, 60) * 1px), 55vh, 0) rotate(160deg); }
+    88% { opacity: var(--o, .72); }
+    100% { transform: translate3d(calc(var(--sw, 60) * -0.6px), 112vh, 0) rotate(320deg); opacity: 0; }
+  }
+
+  /* Love motifs — amber light taking shape, never hard outlines */
   .motif {
     position: absolute;
     left: var(--x);
@@ -106,7 +266,7 @@
     aspect-ratio: 1;
     opacity: var(--o, 0);
     transform: translate(-50%, -50%) translate3d(calc(var(--tx, 0) * 1px), calc(var(--ty, 0) * 1px), 0) scale(var(--s, 1)) rotate(calc(var(--r, 0) * 1deg));
-    filter: drop-shadow(0 0 22px rgba(224, 174, 116, .38)) blur(calc(var(--b, 14) * 1px));
+    filter: drop-shadow(0 0 16px rgba(255, 252, 243, .92)) drop-shadow(0 0 26px rgba(224, 174, 116, .4)) blur(calc(var(--b, 14) * 1px));
     will-change: transform, opacity, filter;
   }
   .motif svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -120,59 +280,97 @@
     min-height: 150vh;
     display: flex;
     align-items: center;
+    justify-content: center;
     padding: 0 var(--pad);
   }
   .act-inner {
-    width: min(780px, 100%);
+    width: min(820px, 100%);
     margin-inline: auto;
+    text-align: center;
     opacity: var(--to, 1);
     transform: translate3d(0, calc(var(--ty, 0) * 1px), 0);
     filter: blur(calc(var(--bl, 0) * 1px));
     will-change: opacity, transform, filter;
   }
-  .act.align-left .act-inner { margin-left: clamp(0px, 8vw, 130px); margin-right: auto; text-align: left; }
-  .act.align-right .act-inner { margin-right: clamp(0px, 8vw, 130px); margin-left: auto; text-align: right; }
-  .act.align-center .act-inner { text-align: center; }
 
   .act-label {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 9px;
+    padding: 6px 16px 6px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .85);
+    background: rgba(255, 253, 248, .58);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 12px 26px -18px rgba(96, 78, 60, .45), inset 0 1px 0 rgba(255, 255, 255, .95);
+    font-family: var(--font-sans);
     font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: .34em;
-    text-transform: uppercase;
-    color: var(--umber-soft);
-    text-shadow: 0 1px 18px rgba(255, 245, 228, .8);
+    letter-spacing: .26em;
+    color: #5b4939;
   }
-  .act-label::before {
-    content: "";
-    width: 34px;
-    height: 1px;
-    background: currentColor;
-    opacity: .55;
+  .act-ico {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--tint, #f8e3b0);
+    color: #6d5642;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
   }
-  .align-right .act-label { flex-direction: row-reverse; }
+  .act-ico svg { display: block; width: 14px; height: 14px; }
+  .tint-butter { --tint: #f8e3b0; }
+  .tint-lavender { --tint: #ded6f1; }
+  .tint-peach { --tint: #f7d3b8; }
+  .tint-rose { --tint: #f6cbd2; }
+  .tint-sage { --tint: #d5e5c6; }
 
+  .act-en {
+    margin: 24px 0 0;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', 'New York', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1rem, 1.45vw, 1.24rem);
+    letter-spacing: .03em;
+    color: rgba(88, 70, 54, .8);
+    text-shadow: 0 1px 16px rgba(255, 252, 246, .95);
+  }
   .act-line {
-    margin: 22px 0 0;
+    margin: 8px 0 0;
     font-family: var(--font-serif);
     font-weight: 500;
-    font-size: clamp(2.05rem, 5.2vw, 4.15rem);
-    line-height: 1.32;
-    letter-spacing: .09em;
-    color: #3f2c1f;
-    text-shadow: 0 2px 26px rgba(255, 246, 230, .9), 0 0 64px rgba(255, 236, 208, .7);
+    font-size: clamp(2.15rem, 5.4vw, 4.35rem);
+    line-height: 1.34;
+    letter-spacing: .07em;
+    color: #34291f;
+    text-shadow: 0 2px 22px rgba(255, 252, 246, .95), 0 0 54px rgba(255, 250, 240, .88);
   }
   .act-sub {
-    margin: 18px 0 0;
+    margin: 16px 0 0;
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(1.02rem, 1.7vw, 1.34rem);
+    font-size: clamp(1.02rem, 1.65vw, 1.32rem);
     line-height: 1.9;
-    letter-spacing: .26em;
-    color: rgba(70, 49, 35, .82);
-    text-shadow: 0 1px 20px rgba(255, 246, 230, .95), 0 0 48px rgba(255, 238, 212, .8);
+    letter-spacing: .24em;
+    color: rgba(68, 53, 40, .86);
+    text-shadow: 0 1px 18px rgba(255, 252, 246, .95), 0 0 46px rgba(255, 250, 240, .88);
+  }
+  .spark {
+    display: inline-block;
+    width: .5em;
+    height: .5em;
+    margin-left: .14em;
+    vertical-align: .36em;
+    color: #e3a94f;
+    filter: drop-shadow(0 0 6px rgba(255, 228, 172, .95));
+    animation: sparkTwinkle 3.8s ease-in-out infinite alternate;
+  }
+  .spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  @keyframes sparkTwinkle {
+    from { opacity: .55; transform: scale(.86) rotate(-6deg); }
+    to { opacity: 1; transform: scale(1.1) rotate(8deg); }
   }
 
   /* Ending — light surrounds, then falls quiet */
@@ -189,6 +387,22 @@
     place-items: center;
     padding: 0 var(--pad);
   }
+  .finale-body {
+    text-align: center;
+    opacity: var(--to, 0);
+    transform: translate3d(0, calc(var(--ty, 0) * 1px), 0);
+    will-change: opacity, transform;
+  }
+  .finale-en {
+    display: block;
+    margin-bottom: 18px;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', 'New York', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    letter-spacing: .04em;
+    color: rgba(88, 70, 54, .78);
+  }
   .finale-line {
     margin: 0;
     max-width: 18em;
@@ -199,39 +413,94 @@
     line-height: 1.7;
     letter-spacing: .22em;
     color: #4a3426;
-    opacity: var(--to, 0);
-    transform: translate3d(0, calc(var(--ty, 0) * 1px), 0);
     text-shadow: 0 2px 28px rgba(255, 250, 240, .95), 0 0 70px rgba(255, 240, 214, .85);
-    will-change: opacity, transform;
   }
+  .finale-line .spark { width: .46em; height: .46em; margin-left: .2em; vertical-align: .3em; }
 
-  /* ---------- Minimal chrome ---------- */
+  /* ---------- Glass chrome ---------- */
   .mark {
     position: fixed;
-    top: 22px;
+    top: 18px;
     left: var(--pad);
     z-index: 20;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    color: var(--umber-soft);
-    text-shadow: 0 1px 16px rgba(255, 246, 230, .75);
+    gap: 9px;
+    height: 44px;
+    padding: 0 16px 0 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(120, 100, 80, .14);
+    background: rgba(255, 252, 246, .58);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 10px 26px -16px rgba(96, 78, 60, .42), inset 0 1px 0 rgba(255, 255, 255, .92);
+    color: #46372b;
     pointer-events: none;
     user-select: none;
   }
+  .mark-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #fbe7bf, #f6cdb4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+    color: #7c5d44;
+  }
+  .mark-ico svg { display: block; width: 17px; height: 17px; }
   .mark-cn {
     font-family: var(--font-serif);
-    font-size: 20px;
-    font-weight: 500;
+    font-size: 18px;
+    font-weight: 600;
     line-height: 1;
     letter-spacing: 0;
   }
-  .mark-line { width: 22px; height: 1px; background: currentColor; opacity: .5; }
   .mark-en {
-    font-family: var(--font-serif);
+    font-family: 'Iowan Old Style', 'New York', Georgia, serif;
     font-style: italic;
-    font-size: 13px;
-    letter-spacing: .16em;
+    font-size: 14px;
+    letter-spacing: .04em;
+    color: rgba(70, 55, 43, .78);
+  }
+
+  .now-pill {
+    position: fixed;
+    top: 21px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(120, 100, 80, .13);
+    background: rgba(255, 252, 246, .52);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 10px 24px -17px rgba(96, 78, 60, .4), inset 0 1px 0 rgba(255, 255, 255, .9);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: #57473a;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    user-select: none;
+  }
+  .now-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #eab25f;
+    box-shadow: 0 0 0 3px rgba(234, 178, 95, .2);
+    animation: dotPulse 2.8s ease-in-out infinite alternate;
+  }
+  @keyframes dotPulse {
+    from { box-shadow: 0 0 0 2px rgba(234, 178, 95, .16); }
+    to { box-shadow: 0 0 0 5px rgba(234, 178, 95, .08); }
   }
 
   .sound-toggle {
@@ -241,16 +510,16 @@
     z-index: 30;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    height: 40px;
-    padding: 0 16px 0 13px;
+    gap: 9px;
+    height: 44px;
+    padding: 0 16px 0 7px;
     border-radius: 999px;
-    border: 1px solid rgba(120, 100, 80, .16);
-    background: rgba(255, 252, 246, .56);
+    border: 1px solid rgba(120, 100, 80, .14);
+    background: rgba(255, 252, 246, .58);
     -webkit-backdrop-filter: blur(16px) saturate(1.2);
     backdrop-filter: blur(16px) saturate(1.2);
-    box-shadow: 0 10px 26px -16px rgba(120, 95, 70, .38), inset 0 1px 0 rgba(255, 255, 255, .9);
-    color: #4a3a2d;
+    box-shadow: 0 10px 26px -16px rgba(96, 78, 60, .42), inset 0 1px 0 rgba(255, 255, 255, .92);
+    color: #46372b;
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 600;
@@ -258,7 +527,16 @@
     cursor: pointer;
     transition: background-color .35s ease, transform .35s var(--ease), box-shadow .35s var(--ease);
   }
-  .sound-toggle:hover { background: rgba(255, 253, 248, .82); transform: translateY(-1px); }
+  .sound-toggle:hover { background: rgba(255, 253, 248, .84); transform: translateY(-1px); }
+  .sound-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #e7dff5, #f7dfcf);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+  }
   .sound-bars {
     display: inline-flex;
     align-items: center;
@@ -287,26 +565,38 @@
   .scroll-hint {
     position: fixed;
     left: 50%;
-    bottom: 26px;
+    bottom: 16px;
     z-index: 20;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 7px;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: .34em;
     color: var(--umber-soft);
-    text-shadow: 0 1px 16px rgba(255, 246, 230, .8);
+    text-shadow: 0 1px 16px rgba(255, 252, 246, .9);
     opacity: var(--to, 1);
     pointer-events: none;
     user-select: none;
   }
+  .scroll-hint > span:first-child {
+    padding: 5px 12px 5px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(120, 100, 80, .13);
+    background: rgba(255, 252, 246, .58);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    box-shadow: 0 8px 20px -14px rgba(96, 78, 60, .4), inset 0 1px 0 rgba(255, 255, 255, .9);
+    color: #5f4c3b;
+    letter-spacing: .28em;
+    text-shadow: none;
+  }
   .scroll-hint .hint-line {
     position: relative;
     width: 1px;
-    height: 44px;
+    height: 30px;
     background: rgba(74, 55, 41, .22);
     overflow: hidden;
   }
@@ -323,7 +613,7 @@
   @keyframes fall {
     0% { transform: translateY(-18px); opacity: 0; }
     35% { opacity: 1; }
-    100% { transform: translateY(46px); opacity: 0; }
+    100% { transform: translateY(32px); opacity: 0; }
   }
 
   .back-top {
@@ -332,12 +622,13 @@
     bottom: 26px;
     z-index: 20;
     transform: translateX(-50%);
-    padding: 8px 16px;
+    padding: 9px 17px;
     border-radius: 999px;
-    border: 1px solid rgba(74, 55, 41, .16);
-    background: rgba(255, 252, 246, .52);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    border: 1px solid rgba(120, 100, 80, .15);
+    background: rgba(255, 252, 246, .56);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 10px 24px -17px rgba(96, 78, 60, .4), inset 0 1px 0 rgba(255, 255, 255, .9);
     color: var(--umber-soft);
     font-size: 11px;
     font-weight: 600;
@@ -353,13 +644,8 @@
   /* ---------- Responsive ---------- */
   @media (max-width: 680px) {
     .act { min-height: 140vh; }
-    .act.align-left .act-inner,
-    .act.align-right .act-inner {
-      margin-inline: auto;
-      text-align: center;
-    }
-    .align-right .act-label { flex-direction: row; }
-    .act-line { letter-spacing: .06em; line-height: 1.45; }
+    .act-en { margin-top: 20px; }
+    .act-line { letter-spacing: .05em; line-height: 1.42; }
     .act-sub { letter-spacing: .18em; }
     .motif { max-width: 48vw; }
     .motif[data-motif="clover1"] { left: 71% !important; top: 17% !important; }
@@ -371,8 +657,22 @@
     .motif[data-motif="kiss1"] { left: 50% !important; top: 22% !important; }
     .motif[data-motif="clover2"] { left: 22% !important; top: 76% !important; }
     .finale { height: 140vh; }
-    .mark-en, .mark-line { display: none; }
-    .sound-toggle { height: 36px; padding: 0 13px 0 11px; font-size: 11px; }
+    .mark { top: 14px; height: 40px; padding: 0 12px 0 6px; gap: 7px; }
+    .mark-ico { width: 28px; height: 28px; }
+    .mark-cn { font-size: 17px; }
+    .mark-en { display: none; }
+    .now-pill { top: 17px; height: 34px; padding: 0 11px; gap: 6px; font-size: 11px; letter-spacing: .04em; }
+    .sound-toggle { top: 14px; width: 40px; height: 40px; padding: 0; justify-content: center; }
+    .sound-ico { width: 30px; height: 30px; }
+    .sound-label { display: none; }
+    .fg { width: clamp(150px, 42vw, 225px); }
+    .fg-left { left: -13%; }
+    .fg-right { right: -13%; bottom: -3%; }
+    .butterfly { width: 29px; height: 22px; }
+    .bf-1 { left: 6%; top: 24%; }
+    .bf-2 { left: 74%; top: 30%; }
+    .bf-3 { display: none; }
+    .scroll-hint { bottom: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -381,9 +681,14 @@
       animation-iteration-count: 1 !important;
       transition-duration: .001ms !important;
     }
-    .fabric i, .scroll-hint .hint-line::after { animation: none !important; }
+    .sun-core, .cloud, .pw-head, .fg svg, .butterfly, .butterfly .wing,
+    .sparkle, .bokeh, .petal, .spark, .now-dot, .scroll-hint .hint-line::after {
+      animation: none !important;
+    }
+    .petal { display: none; }
+    .sparkle { opacity: .55; }
     .act-inner { filter: none !important; transform: none !important; }
-    .finale-line { transform: none !important; }
+    .finale-body { transform: none !important; }
   }
 </style>
 </head>
@@ -419,9 +724,270 @@
 <div class="stage" id="stage" aria-hidden="true">
   <canvas id="light"></canvas>
 
-  <div class="fabric fabric-1" data-speed="0.55" style="--x:16%;--y:16%;--w:74vw;--h:48vw;--rot:-18deg;--fo:.5"><i></i></div>
-  <div class="fabric fabric-2" data-speed="-0.38" style="--x:84%;--y:52%;--w:48vw;--h:62vw;--rot:22deg;--fo:.55"><i></i></div>
-  <div class="fabric fabric-3" data-speed="0.82" style="--x:46%;--y:88%;--w:88vw;--h:38vw;--rot:6deg;--fo:.45"><i></i></div>
+  <!-- 分层绘本花园：暖阳、云、远山、近丘、草地与小径 -->
+  <div class="landscape" id="landscape">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fff8e6" stop-opacity=".97"/>
+          <stop offset=".42" stop-color="#ffedcc" stop-opacity=".52"/>
+          <stop offset="1" stop-color="#ffe6c2" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="sunCore" cx="42%" cy="38%" r="65%">
+          <stop offset="0" stop-color="#fffdf7"/>
+          <stop offset=".55" stop-color="#fff1d6"/>
+          <stop offset="1" stop-color="#ffe2b4"/>
+        </radialGradient>
+        <linearGradient id="farMtn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d3daeb"/>
+          <stop offset=".62" stop-color="#e4e8f2"/>
+          <stop offset="1" stop-color="#f2f1f1"/>
+        </linearGradient>
+        <linearGradient id="nearMtn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c4cde4"/>
+          <stop offset=".7" stop-color="#dde2ee"/>
+          <stop offset="1" stop-color="#eff0f2"/>
+        </linearGradient>
+        <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d9e7cd"/>
+          <stop offset="1" stop-color="#c3d9b3"/>
+        </linearGradient>
+        <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cfe1bf"/>
+          <stop offset="1" stop-color="#b8d3a4"/>
+        </linearGradient>
+        <linearGradient id="meadowG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c6dab2"/>
+          <stop offset=".55" stop-color="#b7d2a1"/>
+          <stop offset="1" stop-color="#a9c892"/>
+        </linearGradient>
+        <linearGradient id="pathG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbf3e2" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#f7e7cc" stop-opacity=".92"/>
+        </linearGradient>
+        <linearGradient id="mistG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffdf8" stop-opacity="0"/>
+          <stop offset=".45" stop-color="#fffdf8" stop-opacity=".82"/>
+          <stop offset="1" stop-color="#fffdf8" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="blurCloud" x="-30%" y="-60%" width="160%" height="220%">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+        <filter id="blurMist" x="-20%" y="-90%" width="140%" height="280%">
+          <feGaussianBlur stdDeviation="18"/>
+        </filter>
+
+        <g id="cloudShape">
+          <ellipse cx="0" cy="0" rx="82" ry="22"/>
+          <ellipse cx="-40" cy="-12" rx="40" ry="24"/>
+          <ellipse cx="12" cy="-22" rx="50" ry="31"/>
+          <ellipse cx="58" cy="-7" rx="36" ry="20"/>
+        </g>
+        <g id="cloverSprig">
+          <path d="M0 0 C 2 12 0 22 4 32" fill="none" stroke="#86aa7c" stroke-width="3.4" stroke-linecap="round"/>
+          <g transform="translate(0 -2)" fill="#8fb383">
+            <path d="M0 0 C -4 -8 -15 -11 -16 -20 C -17 -28 -7 -30 0 -23 C 7 -30 17 -28 16 -20 C 15 -11 4 -8 0 0 Z"/>
+            <path d="M0 0 C -4 -8 -15 -11 -16 -20 C -17 -28 -7 -30 0 -23 C 7 -30 17 -28 16 -20 C 15 -11 4 -8 0 0 Z" transform="rotate(120)"/>
+            <path d="M0 0 C -4 -8 -15 -11 -16 -20 C -17 -28 -7 -30 0 -23 C 7 -30 17 -28 16 -20 C 15 -11 4 -8 0 0 Z" transform="rotate(240)"/>
+          </g>
+        </g>
+        <g id="daisy">
+          <g fill="currentColor">
+            <ellipse cx="0" cy="-9" rx="4.6" ry="8"/>
+            <ellipse cx="0" cy="-9" rx="4.6" ry="8" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-9" rx="4.6" ry="8" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-9" rx="4.6" ry="8" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-9" rx="4.6" ry="8" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-9" rx="4.6" ry="8" transform="rotate(300)"/>
+          </g>
+          <circle cx="0" cy="0" r="4.6" fill="#f4c873"/>
+        </g>
+        <g id="tuft">
+          <g fill="none" stroke="#7ea374" stroke-width="3" stroke-linecap="round">
+            <path d="M0 0 C -2 -12 -8 -20 -12 -28"/>
+            <path d="M0 0 C 0 -14 0 -24 2 -34"/>
+            <path d="M0 0 C 4 -12 8 -18 13 -25"/>
+            <path d="M0 0 C -7 -7 -13 -10 -20 -13"/>
+            <path d="M0 0 C 7 -6 12 -8 19 -10"/>
+          </g>
+        </g>
+        <g id="pinwheelPlant">
+          <path d="M0 34 C 1 66 -1 98 2 132" fill="none" stroke="#88aa7c" stroke-width="4" stroke-linecap="round"/>
+          <g class="pw-head">
+            <path d="M0 0 C 8 -22 26 -38 50 -42 C 44 -18 26 -4 0 0 Z" fill="#f5cf8c"/>
+            <path d="M0 0 C 8 -22 26 -38 50 -42 C 44 -18 26 -4 0 0 Z" fill="#f4bfa6" transform="rotate(90)"/>
+            <path d="M0 0 C 8 -22 26 -38 50 -42 C 44 -18 26 -4 0 0 Z" fill="#cfc5e9" transform="rotate(180)"/>
+            <path d="M0 0 C 8 -22 26 -38 50 -42 C 44 -18 26 -4 0 0 Z" fill="#f8df9f" transform="rotate(270)"/>
+            <circle cx="0" cy="0" r="5.5" fill="#fff8e8"/>
+          </g>
+        </g>
+      </defs>
+
+      <g class="layer" data-depth="6">
+        <circle cx="878" cy="182" r="205" fill="url(#sunGlow)"/>
+        <g class="sun-core">
+          <circle cx="878" cy="182" r="56" fill="url(#sunCore)"/>
+        </g>
+      </g>
+
+      <g class="layer" data-depth="9" filter="url(#blurCloud)" fill="#fffdf8" opacity=".78">
+        <g transform="translate(250 196) scale(1.3)"><g class="cloud cloud-1"><use href="#cloudShape"/></g></g>
+        <g transform="translate(560 118) scale(.8)" opacity=".7"><g class="cloud cloud-2"><use href="#cloudShape"/></g></g>
+        <g transform="translate(1120 262) scale(1.05)" opacity=".72"><g class="cloud cloud-3"><use href="#cloudShape"/></g></g>
+        <g transform="translate(86 326) scale(.9)" opacity=".55"><g class="cloud cloud-2"><use href="#cloudShape"/></g></g>
+      </g>
+
+      <g class="layer" data-depth="14">
+        <path d="M-80 438 C 20 416 90 382 170 350 C 230 326 276 300 330 282 C 386 306 430 348 500 356 C 570 364 618 326 690 306 C 752 290 806 322 868 340 C 930 358 986 348 1046 326 C 1110 304 1164 300 1226 324 C 1292 350 1344 384 1410 396 C 1460 406 1500 412 1520 414 L1520 900 L-80 900 Z" fill="url(#farMtn)" opacity=".74"/>
+      </g>
+
+      <g class="layer" data-depth="24">
+        <path d="M-80 472 C 30 452 102 430 178 402 C 244 410 300 438 372 444 C 444 450 496 418 562 398 C 624 380 682 392 744 412 C 806 432 866 448 934 446 C 1002 444 1058 418 1124 408 C 1192 398 1248 416 1314 436 C 1374 454 1450 462 1520 458 L1520 900 L-80 900 Z" fill="url(#nearMtn)" opacity=".82"/>
+        <rect x="-60" y="388" width="1560" height="112" fill="url(#mistG)" filter="url(#blurMist)" opacity=".9"/>
+      </g>
+
+      <g class="layer" data-depth="38">
+        <path d="M-80 516 C 60 488 180 460 320 468 C 440 475 530 506 650 506 C 770 506 872 470 1000 466 C 1130 462 1240 486 1356 504 C 1440 517 1490 514 1520 510 L1520 900 L-80 900 Z" fill="url(#hillA)"/>
+      </g>
+
+      <g class="layer" data-depth="52">
+        <path d="M-80 592 C 80 558 220 548 380 566 C 520 582 640 594 790 570 C 940 546 1080 538 1220 558 C 1340 575 1440 590 1520 586 L1520 900 L-80 900 Z" fill="url(#hillB)"/>
+      </g>
+
+      <g class="layer" data-depth="66">
+        <path d="M-80 650 C 120 620 300 624 480 640 C 660 656 820 660 1000 644 C 1180 628 1360 626 1520 650 L1520 900 L-80 900 Z" fill="url(#meadowG)"/>
+        <ellipse cx="752" cy="560" rx="300" ry="70" fill="#fff7e6" opacity=".32" filter="url(#blurMist)"/>
+        <path d="M700 900 C 640 842 748 792 764 730 C 778 674 690 646 706 602 C 714 578 738 562 764 550 L 792 552 C 768 566 746 584 742 608 C 730 652 816 688 808 744 C 800 806 712 850 772 900 Z" fill="url(#pathG)"/>
+      </g>
+
+      <g class="layer" data-depth="78">
+        <g transform="translate(240 556) scale(.95)"><g style="--pw-d:15s"><use href="#pinwheelPlant"/></g></g>
+        <g transform="translate(1186 548) scale(.86)"><g style="--pw-d:19s"><use href="#pinwheelPlant"/></g></g>
+        <g transform="translate(1016 604) scale(.64)"><g style="--pw-d:12s"><use href="#pinwheelPlant"/></g></g>
+      </g>
+
+      <g class="layer" data-depth="88" id="meadowDetails"></g>
+    </svg>
+  </div>
+
+  <div class="scene-glow" id="sceneGlow"></div>
+  <div class="scene-veil" id="sceneVeil"></div>
+
+  <!-- 前景虚化的角落植物 -->
+  <div class="fg fg-left" data-depth="110">
+    <svg viewBox="0 0 360 360">
+      <g fill="none" stroke="#8cae80" stroke-linecap="round" opacity=".92">
+        <path d="M44 368 C 40 300 28 244 16 196" stroke-width="13"/>
+        <path d="M86 368 C 96 296 112 244 136 206" stroke-width="11"/>
+        <path d="M22 368 C 10 320 -2 286 -12 262" stroke-width="10"/>
+      </g>
+      <g transform="translate(112 230) scale(3.3)" opacity=".96">
+        <g fill="#96b78a">
+          <path d="M0 0 C -4 -8 -15 -11 -16 -20 C -17 -28 -7 -30 0 -23 C 7 -30 17 -28 16 -20 C 15 -11 4 -8 0 0 Z"/>
+          <path d="M0 0 C -4 -8 -15 -11 -16 -20 C -17 -28 -7 -30 0 -23 C 7 -30 17 -28 16 -20 C 15 -11 4 -8 0 0 Z" transform="rotate(120)"/>
+          <path d="M0 0 C -4 -8 -15 -11 -16 -20 C -17 -28 -7 -30 0 -23 C 7 -30 17 -28 16 -20 C 15 -11 4 -8 0 0 Z" transform="rotate(240)"/>
+        </g>
+        <path d="M0 0 C -2 -5 -8 -7 -9 -13 C -10 -18 -4 -19 0 -15 C 4 -19 10 -18 9 -13 C 8 -7 2 -5 0 0 Z" fill="#a9c69c" opacity=".55"/>
+      </g>
+      <path d="M112 238 C 114 300 104 344 122 372" fill="none" stroke="#86a97c" stroke-width="11" stroke-linecap="round"/>
+      <path d="M262 162 C 258 240 274 306 254 370" fill="none" stroke="#8cae80" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(262 146) scale(2.5)" style="color:#fff9ee">
+        <g fill="currentColor">
+          <ellipse cx="0" cy="-9" rx="4.8" ry="8.6"/>
+          <ellipse cx="0" cy="-9" rx="4.8" ry="8.6" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-9" rx="4.8" ry="8.6" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-9" rx="4.8" ry="8.6" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-9" rx="4.8" ry="8.6" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-9" rx="4.8" ry="8.6" transform="rotate(300)"/>
+        </g>
+        <circle cx="0" cy="0" r="5" fill="#f3c46d"/>
+      </g>
+      <g transform="translate(196 300)" fill="#a4c196" opacity=".9">
+        <ellipse cx="-4" cy="0" rx="28" ry="11" transform="rotate(-28)"/>
+        <ellipse cx="14" cy="-22" rx="25" ry="10" transform="rotate(24)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="fg fg-right" data-depth="112">
+    <svg viewBox="0 0 360 360">
+      <g fill="none" stroke="#8cae80" stroke-linecap="round" opacity=".92">
+        <path d="M312 368 C 312 296 326 246 344 202" stroke-width="12"/>
+        <path d="M272 368 C 262 302 244 256 220 220" stroke-width="10"/>
+        <path d="M338 368 C 350 322 360 292 370 268" stroke-width="10"/>
+      </g>
+      <g transform="translate(250 168) scale(2.9)">
+        <g fill="#f4bfa6">
+          <ellipse cx="0" cy="-9" rx="5" ry="9"/>
+          <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-9" rx="5" ry="9" transform="rotate(300)"/>
+        </g>
+        <circle cx="0" cy="0" r="5.2" fill="#f6d28c"/>
+      </g>
+      <path d="M250 188 C 246 262 262 320 240 372" fill="none" stroke="#86a97c" stroke-width="8" stroke-linecap="round"/>
+      <g transform="translate(146 252) scale(2.9)">
+        <g fill="#b7d1a8">
+          <path d="M0 0 C -8 -10 -28 -12 -30 -30 C -31 -44 -12 -48 0 -38 C 12 -48 31 -44 30 -30 C 28 -12 8 -10 0 0 Z"/>
+          <path d="M0 0 C -8 -10 -28 -12 -30 -30 C -31 -44 -12 -48 0 -38 C 12 -48 31 -44 30 -30 C 28 -12 8 -10 0 0 Z" transform="rotate(140)"/>
+        </g>
+      </g>
+      <g transform="translate(150 150) scale(1.8)" style="color:#fff8ea">
+        <g fill="currentColor">
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.2"/>
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.2" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.2" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.2" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.2" transform="rotate(288)"/>
+        </g>
+        <circle cx="0" cy="0" r="4.8" fill="#f4c873"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 蝴蝶与漂浮的光、花瓣、星点 -->
+  <div class="sky-life" id="skyLife">
+    <div class="butterfly bf-1">
+      <svg viewBox="0 0 40 30">
+        <g class="wing wing-l">
+          <path d="M19 15 C 12 4 4 2 3 9 C 2 14 8 17 19 16 Z" fill="#f4bfa8"/>
+          <path d="M19 17 C 12 24 6 26 5 21 C 4 17 10 15 19 16 Z" fill="#eca88f"/>
+        </g>
+        <g class="wing wing-r">
+          <path d="M21 15 C 28 4 36 2 37 9 C 38 14 32 17 21 16 Z" fill="#f4bfa8"/>
+          <path d="M21 17 C 28 24 34 26 35 21 C 36 17 30 15 21 16 Z" fill="#eca88f"/>
+        </g>
+        <ellipse cx="20" cy="16" rx="1.6" ry="6" fill="#7a6250"/>
+      </svg>
+    </div>
+    <div class="butterfly bf-2">
+      <svg viewBox="0 0 40 30">
+        <g class="wing wing-l">
+          <path d="M19 15 C 12 4 4 2 3 9 C 2 14 8 17 19 16 Z" fill="#cfc5e9"/>
+          <path d="M19 17 C 12 24 6 26 5 21 C 4 17 10 15 19 16 Z" fill="#b9addc"/>
+        </g>
+        <g class="wing wing-r">
+          <path d="M21 15 C 28 4 36 2 37 9 C 38 14 32 17 21 16 Z" fill="#cfc5e9"/>
+          <path d="M21 17 C 28 24 34 26 35 21 C 36 17 30 15 21 16 Z" fill="#b9addc"/>
+        </g>
+        <ellipse cx="20" cy="16" rx="1.6" ry="6" fill="#6f5f72"/>
+      </svg>
+    </div>
+    <div class="butterfly bf-3">
+      <svg viewBox="0 0 40 30">
+        <g class="wing wing-l">
+          <path d="M19 15 C 12 4 4 2 3 9 C 2 14 8 17 19 16 Z" fill="#f6d795"/>
+          <path d="M19 17 C 12 24 6 26 5 21 C 4 17 10 15 19 16 Z" fill="#eec57c"/>
+        </g>
+        <g class="wing wing-r">
+          <path d="M21 15 C 28 4 36 2 37 9 C 38 14 32 17 21 16 Z" fill="#f6d795"/>
+          <path d="M21 17 C 28 24 34 26 35 21 C 36 17 30 15 21 16 Z" fill="#eec57c"/>
+        </g>
+        <ellipse cx="20" cy="16" rx="1.6" ry="6" fill="#7a6250"/>
+      </svg>
+    </div>
+  </div>
 
   <!-- 三叶草 · 窗边 & 包围 & 散开 -->
   <div class="motif" data-motif="clover1" style="--x:19%;--y:64%;--w:clamp(150px, 21vw, 310px)">
@@ -571,16 +1137,31 @@
   </div>
 </div>
 
-<!-- ===== Minimal chrome ===== -->
+<!-- ===== Glass chrome ===== -->
 <div class="mark" aria-hidden="true">
+  <span class="mark-ico">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 12c0-3.4 1.6-5.6 4.2-6-1 2.7-.9 4.8-4.2 6Z"/>
+      <path d="M12 12c3.4 0 5.6 1.6 6 4.2-2.7-1-4.8-.9-6-4.2Z"/>
+      <path d="M12 12c0 3.4-1.6 5.6-4.2 6 1-2.7.9-4.8 4.2-6Z"/>
+      <path d="M12 12c-3.4 0-5.6-1.6-6-4.2 2.7 1 4.8.9 6 4.2Z"/>
+      <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+    </svg>
+  </span>
   <span class="mark-cn">爱</span>
-  <span class="mark-line"></span>
   <span class="mark-en">Love</span>
 </div>
 
+<div class="now-pill" id="nowPill" aria-hidden="true">
+  <span class="now-dot"></span>
+  <span id="nowText">此刻</span>
+</div>
+
 <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启远处风声">
-  <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span id="soundLabel">风声 · 关</span>
+  <span class="sound-ico">
+    <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </span>
+  <span class="sound-label" id="soundLabel">风声 · 关</span>
 </button>
 
 <div class="scroll-hint" id="scrollHint" aria-hidden="true">
@@ -591,46 +1172,76 @@
 <!-- ===== Story ===== -->
 <main class="story" id="storyStart">
   <!-- 1. 窗边的光 -->
-  <section class="act align-left" data-act>
+  <section class="act" data-act>
     <div class="act-inner">
-      <span class="act-label">一 · 窗边</span>
-      <h2 class="act-line">光落下来的时候</h2>
+      <span class="act-label tint-butter">
+        <span class="act-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+        </span>
+        一 · 窗边
+      </span>
+      <p class="act-en">when the light falls</p>
+      <h2 class="act-line">光落下来的时候<svg class="spark" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 5c1 6.2 3.4 8.6 9.6 9.6-6.2 1-8.6 3.4-9.6 9.6-1-6.2-3.4-8.6-9.6-9.6C9.6 13.6 12 11.2 13 5Z" fill="currentColor"/><path d="M25 3c.4 2.4 1.3 3.3 3.7 3.7-2.4.4-3.3 1.3-3.7 3.7-.4-2.4-1.3-3.3-3.7-3.7 2.4-.4 3.3-1.3 3.7-3.7Z" fill="currentColor" opacity=".8"/></svg></h2>
       <p class="act-sub">房间轻轻醒了</p>
     </div>
   </section>
 
   <!-- 2. 桌面上的光影 -->
-  <section class="act align-right" data-act>
+  <section class="act" data-act>
     <div class="act-inner">
-      <span class="act-label">二 · 桌面</span>
-      <h2 class="act-line">影子被拉得很长</h2>
+      <span class="act-label tint-lavender">
+        <span class="act-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a2.5 2.5 0 1 0-2.4-3.2M3 12h16a2.5 2.5 0 1 1-2.4 3.2M3 16h8"/></svg>
+        </span>
+        二 · 桌面
+      </span>
+      <p class="act-en">shadows grow long</p>
+      <h2 class="act-line">影子被拉得很长<svg class="spark" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 5c1 6.2 3.4 8.6 9.6 9.6-6.2 1-8.6 3.4-9.6 9.6-1-6.2-3.4-8.6-9.6-9.6C9.6 13.6 12 11.2 13 5Z" fill="currentColor"/><path d="M25 3c.4 2.4 1.3 3.3 3.7 3.7-2.4.4-3.3 1.3-3.7 3.7-.4-2.4-1.3-3.3-3.7-3.7 2.4-.4 3.3-1.3 3.7-3.7Z" fill="currentColor" opacity=".8"/></svg></h2>
       <p class="act-sub">像一句没说出口的话</p>
     </div>
   </section>
 
   <!-- 3. 房间深处的光 -->
-  <section class="act align-center" data-act>
+  <section class="act" data-act>
     <div class="act-inner">
-      <span class="act-label">三 · 深处</span>
-      <h2 class="act-line">往里走，再往里走</h2>
+      <span class="act-label tint-peach">
+        <span class="act-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+        </span>
+        三 · 深处
+      </span>
+      <p class="act-en">a little further in</p>
+      <h2 class="act-line">往里走，再往里走<svg class="spark" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 5c1 6.2 3.4 8.6 9.6 9.6-6.2 1-8.6 3.4-9.6 9.6-1-6.2-3.4-8.6-9.6-9.6C9.6 13.6 12 11.2 13 5Z" fill="currentColor"/><path d="M25 3c.4 2.4 1.3 3.3 3.7 3.7-2.4.4-3.3 1.3-3.7 3.7-.4-2.4-1.3-3.3-3.7-3.7 2.4-.4 3.3-1.3 3.7-3.7Z" fill="currentColor" opacity=".8"/></svg></h2>
       <p class="act-sub">你也在</p>
     </div>
   </section>
 
   <!-- 4. 被光完全包围 -->
-  <section class="act align-center" data-act>
+  <section class="act" data-act>
     <div class="act-inner">
-      <span class="act-label">四 · 包围</span>
-      <h2 class="act-line">不必说话</h2>
+      <span class="act-label tint-rose">
+        <span class="act-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>
+        </span>
+        四 · 包围
+      </span>
+      <p class="act-en">no words needed</p>
+      <h2 class="act-line">不必说话<svg class="spark" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 5c1 6.2 3.4 8.6 9.6 9.6-6.2 1-8.6 3.4-9.6 9.6-1-6.2-3.4-8.6-9.6-9.6C9.6 13.6 12 11.2 13 5Z" fill="currentColor"/><path d="M25 3c.4 2.4 1.3 3.3 3.7 3.7-2.4.4-3.3 1.3-3.7 3.7-.4-2.4-1.3-3.3-3.7-3.7 2.4-.4 3.3-1.3 3.7-3.7Z" fill="currentColor" opacity=".8"/></svg></h2>
       <p class="act-sub">光把我们抱在一起</p>
     </div>
   </section>
 
   <!-- 5. 慢慢散开 -->
-  <section class="act align-center" data-act>
+  <section class="act" data-act>
     <div class="act-inner">
-      <span class="act-label">五 · 散开</span>
-      <h2 class="act-line">光慢慢散开</h2>
+      <span class="act-label tint-sage">
+        <span class="act-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.8 4.8 3.2 7.2 8 8-4.8.8-7.2 3.2-8 8-.8-4.8-3.2-7.2-8-8 4.8-.8 7.2-3.2 8-8Z"/></svg>
+        </span>
+        五 · 散开
+      </span>
+      <p class="act-en">the light lets go</p>
+      <h2 class="act-line">光慢慢散开<svg class="spark" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 5c1 6.2 3.4 8.6 9.6 9.6-6.2 1-8.6 3.4-9.6 9.6-1-6.2-3.4-8.6-9.6-9.6C9.6 13.6 12 11.2 13 5Z" fill="currentColor"/><path d="M25 3c.4 2.4 1.3 3.3 3.7 3.7-2.4.4-3.3 1.3-3.7 3.7-.4-2.4-1.3-3.3-3.7-3.7 2.4-.4 3.3-1.3 3.7-3.7Z" fill="currentColor" opacity=".8"/></svg></h2>
       <p class="act-sub">而温柔留了下来</p>
     </div>
   </section>
@@ -638,7 +1249,10 @@
   <!-- 结尾 -->
   <section class="finale" aria-label="结尾">
     <div class="finale-inner">
-      <p class="finale-line" id="finaleLine">愿你所到之处，<br>皆有光。</p>
+      <div class="finale-body" id="finaleBody">
+        <span class="finale-en">may light follow you</span>
+        <p class="finale-line">愿你所到之处，<br>皆有光。<svg class="spark" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 5c1 6.2 3.4 8.6 9.6 9.6-6.2 1-8.6 3.4-9.6 9.6-1-6.2-3.4-8.6-9.6-9.6C9.6 13.6 12 11.2 13 5Z" fill="currentColor"/><path d="M25 3c.4 2.4 1.3 3.3 3.7 3.7-2.4.4-3.3 1.3-3.7 3.7-.4-2.4-1.3-3.3-3.7-3.7 2.4-.4 3.3-1.3 3.7-3.7Z" fill="currentColor" opacity=".8"/></svg></p>
+      </div>
     </div>
   </section>
 </main>
@@ -657,6 +1271,15 @@
     return t * t * (3 - 2 * t);
   }
   var lerp = function (a, b, t) { return a + (b - a) * t; };
+  function win(x, a, b, c, d) {
+    return smoothstep(a, b, x) * (1 - smoothstep(c, d, x));
+  }
+  function seeded(seed) {
+    return function () {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
 
   /* ============================================================
      WebGL2 warm light field — window → table → depth → surround → fade
@@ -911,9 +1534,94 @@
     if (!cfg) return;
     motifs.push({ el: el, cfg: cfg });
   });
-  var fabrics = Array.prototype.map.call(document.querySelectorAll('.fabric'), function (el) {
-    return { el: el, speed: parseFloat(el.getAttribute('data-speed')) || 0.4 };
+  var layers = Array.prototype.map.call(document.querySelectorAll('.landscape [data-depth], .fg[data-depth]'), function (el) {
+    return { el: el, depth: parseFloat(el.getAttribute('data-depth')) || 10 };
   });
+  var landscapeEl = $('landscape');
+  var sceneGlow = $('sceneGlow');
+  var sceneVeil = $('sceneVeil');
+
+  /* ============================================================
+     Meadow flora, butterflies' sky, live clock
+     ============================================================ */
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function populateMeadow() {
+    var g = $('meadowDetails');
+    if (!g) return;
+    var rnd = seeded(20261217);
+    function addUse(href, x, y, s, rot, color) {
+      var u = document.createElementNS(SVG_NS, 'use');
+      u.setAttribute('href', href);
+      u.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + s.toFixed(2) + ')' + (rot ? ' rotate(' + rot.toFixed(1) + ')' : ''));
+      if (color) u.style.color = color;
+      g.appendChild(u);
+    }
+    var i, x, y, sc;
+    for (i = 0; i < 26; i++) {
+      x = 30 + rnd() * 1380;
+      y = 656 + rnd() * 226;
+      sc = 0.6 + ((y - 656) / 226) * 0.95;
+      addUse('#tuft', x, y, sc, rnd() * 24 - 12);
+    }
+    for (i = 0; i < 16; i++) {
+      x = 40 + rnd() * 1360;
+      y = 660 + rnd() * 214;
+      sc = 0.55 + ((y - 660) / 214) * 0.8;
+      addUse('#cloverSprig', x, y, sc, rnd() * 30 - 15);
+    }
+    var cols = ['#fffdf7', '#fff7e8', '#f9d9de', '#f8e5b6', '#fffdf7', '#f6ddd0'];
+    for (i = 0; i < 28; i++) {
+      x = 30 + rnd() * 1380;
+      y = 656 + rnd() * 224;
+      sc = 0.55 + ((y - 656) / 224) * 1.05;
+      addUse('#daisy', x, y, sc, rnd() * 30 - 15, cols[Math.floor(rnd() * cols.length)]);
+    }
+  }
+
+  function populateSky() {
+    var host = $('skyLife');
+    if (!host) return;
+    var rnd = seeded(7719);
+    var i, el, size, dur, s, b, p;
+    var sparkPath = '<svg viewBox="0 0 24 24"><path d="M12 1.5C12.8 8.4 15.6 11.2 22.5 12 15.6 12.8 12.8 15.6 12 22.5 11.2 15.6 8.4 12.8 1.5 12 8.4 11.2 11.2 8.4 12 1.5Z" fill="currentColor"/></svg>';
+    for (i = 0; i < 11; i++) {
+      el = document.createElement('span');
+      el.className = 'sparkle';
+      size = 8 + rnd() * 11;
+      el.style.cssText = '--x:' + (5 + rnd() * 90).toFixed(1) + '%;--y:' + (8 + rnd() * 46).toFixed(1) + '%;--s:' + size.toFixed(1) + 'px;--d:' + (3.2 + rnd() * 3.6).toFixed(2) + 's;--dl:' + (-rnd() * 6).toFixed(2) + 's';
+      el.innerHTML = sparkPath;
+      host.appendChild(el);
+    }
+    for (i = 0; i < 7; i++) {
+      el = document.createElement('span');
+      el.className = 'bokeh';
+      size = 22 + rnd() * 64;
+      el.style.cssText = '--x:' + (4 + rnd() * 90).toFixed(1) + '%;--y:' + (12 + rnd() * 66).toFixed(1) + '%;--s:' + size.toFixed(1) + 'px;--o:' + (0.32 + rnd() * 0.3).toFixed(2) + ';--d:' + (11 + rnd() * 9).toFixed(1) + 's;--dl:' + (-rnd() * 10).toFixed(1) + 's;--dx:' + (rnd() * 30 - 15).toFixed(0) + 'px;--dy:' + (rnd() * -36 - 8).toFixed(0) + 'px';
+      host.appendChild(el);
+    }
+    var pcols = ['#f8d7c4', '#fbe8d6', '#f6d3da', '#fff6ea', '#f3e2c4', '#fbdfc9'];
+    for (i = 0; i < 10; i++) {
+      el = document.createElement('span');
+      el.className = 'petal';
+      size = 7 + rnd() * 7;
+      dur = 16 + rnd() * 14;
+      el.style.cssText = '--x:' + (rnd() * 100).toFixed(1) + '%;--s:' + size.toFixed(1) + 'px;--d:' + dur.toFixed(1) + 's;--dl:' + (-rnd() * dur).toFixed(1) + 's;--sw:' + (rnd() * 150 - 75).toFixed(0) + ';--o:' + (0.45 + rnd() * 0.32).toFixed(2) + ';--c:' + pcols[i % pcols.length];
+      host.appendChild(el);
+    }
+  }
+
+  var nowText = $('nowText');
+  function updateClock() {
+    if (!nowText) return;
+    var d = new Date();
+    var hh = d.getHours();
+    var mm = d.getMinutes();
+    nowText.textContent = '此刻 · ' + (hh < 10 ? '0' + hh : hh) + ':' + (mm < 10 ? '0' + mm : mm);
+  }
+  populateMeadow();
+  populateSky();
+  updateClock();
+  window.setInterval(updateClock, 15000);
 
   /* ============================================================
      Scroll-linked text + ending
@@ -921,7 +1629,7 @@
   var acts = Array.prototype.map.call(document.querySelectorAll('[data-act]'), function (el) {
     return { el: el, inner: el.querySelector('.act-inner') };
   });
-  var finaleLine = $('finaleLine');
+  var finaleBody = $('finaleBody');
   var scrollHint = $('scrollHint');
   var backTop = $('backTop');
 
@@ -950,8 +1658,8 @@
     var appear = smoothstep(0.938, 0.962, pr);
     var vanish = 1 - smoothstep(0.976, 0.997, pr);
     var fo = appear * vanish;
-    finaleLine.style.setProperty('--to', fo.toFixed(3));
-    finaleLine.style.setProperty('--ty', reduce ? '0' : ((1 - appear) * 18).toFixed(1));
+    finaleBody.style.setProperty('--to', fo.toFixed(3));
+    finaleBody.style.setProperty('--ty', reduce ? '0' : ((1 - appear) * 18).toFixed(1));
 
     var hintOut = 1 - smoothstep(0.008, 0.05, pr);
     scrollHint.style.setProperty('--to', hintOut.toFixed(3));
@@ -966,12 +1674,25 @@
     var mx = reduce ? 0 : mouse.x;
     var my = reduce ? 0 : mouse.y;
 
-    for (var i = 0; i < fabrics.length; i++) {
-      var f = fabrics[i];
-      var fx = (pr - 0.45) * f.speed * 260 + mx * 16 * f.speed;
-      var fy = (pr - 0.45) * f.speed * 180 + my * 12 * f.speed;
-      f.el.style.setProperty('--fx', fx.toFixed(1));
-      f.el.style.setProperty('--fy', fy.toFixed(1));
+    for (var i = 0; i < layers.length; i++) {
+      var l = layers[i];
+      if (reduce) { l.el.style.transform = ''; continue; }
+      var lx = mx * l.depth * 0.38;
+      var ly = -(pr - 0.45) * l.depth * 1.05 + my * l.depth * 0.24;
+      l.el.style.transform = 'translate3d(' + lx.toFixed(2) + 'px,' + ly.toFixed(2) + 'px,0)';
+    }
+
+    // Scene mood follows the story: morning → sunlit → deep glow → held warmth → white calm
+    var wT = win(pr, 0.14, 0.22, 0.29, 0.39);
+    var wD = win(pr, 0.32, 0.41, 0.49, 0.58);
+    var wB = win(pr, 0.50, 0.59, 0.67, 0.77);
+    var wF = smoothstep(0.70, 0.82, pr);
+    if (sceneGlow) sceneGlow.style.opacity = clamp(0.08 + wT * 0.1 + wB * 0.5, 0, 1).toFixed(3);
+    if (sceneVeil) sceneVeil.style.opacity = (smoothstep(0.80, 0.955, pr) * 0.9).toFixed(3);
+    if (landscapeEl) {
+      var sat = 0.96 + wT * 0.05 - wD * 0.06 + wB * 0.02 - wF * 0.04;
+      var bri = 1.04 + wT * 0.02 - wD * 0.02 + wB * 0.03 + wF * 0.03;
+      landscapeEl.style.filter = 'saturate(' + sat.toFixed(3) + ') brightness(' + bri.toFixed(3) + ')';
     }
 
     for (var j = 0; j < motifs.length; j++) {
