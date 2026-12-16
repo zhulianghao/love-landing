@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>爱 · Love</title>
 <meta name="description" content="一个关于爱的光影小站：光落下来的时候，房间轻轻醒了。">
-<meta name="theme-color" content="#b08d6f">
+<meta name="theme-color" content="#f5f0e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff8e8'/%3E%3Cstop offset='1' stop-color='%23efb87c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%235a4435'/%3E%3Ccircle cx='32' cy='32' r='17' fill='url(%23g)'/%3E%3C/svg%3E">
 <style>
   /* ============================================================
@@ -29,7 +29,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   html, body { overflow-x: clip; }
-  html, body { background: #a98b70; }
+  html, body { background: #f5f0e7; }
   body {
     margin: 0;
     color: var(--umber);
@@ -38,7 +38,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  ::selection { background: rgba(255, 238, 208, .8); color: var(--umber); }
+  ::selection { background: rgba(243, 210, 164, .55); color: var(--umber); }
   :focus-visible { outline: 2px solid rgba(255, 248, 232, .95); outline-offset: 4px; border-radius: 4px; }
 
   /* ---------- Fixed stage: light, gauze, motifs ---------- */
@@ -49,9 +49,9 @@
     overflow: hidden;
     pointer-events: none;
     background:
-      radial-gradient(75% 60% at 18% 10%, rgba(255, 238, 208, .55), transparent 62%),
-      radial-gradient(60% 55% at 82% 80%, rgba(233, 180, 130, .35), transparent 65%),
-      linear-gradient(160deg, #b0906f, #a58061 55%, #b8977a);
+      radial-gradient(75% 60% at 18% 10%, rgba(255, 253, 248, .9), transparent 62%),
+      radial-gradient(60% 55% at 82% 80%, rgba(236, 224, 206, .55), transparent 65%),
+      linear-gradient(160deg, #f8f4ec, #f1ebe0 55%, #f6f1e8);
   }
   #light {
     position: absolute;
@@ -82,13 +82,13 @@
     will-change: transform, opacity;
   }
   .fabric-1 i {
-    background: linear-gradient(112deg, rgba(255, 247, 231, .62), rgba(255, 231, 198, .26) 52%, rgba(255, 231, 198, 0) 78%);
+    background: linear-gradient(112deg, rgba(255, 253, 247, .85), rgba(255, 249, 238, .35) 52%, rgba(255, 249, 238, 0) 78%);
   }
   .fabric-2 i {
-    background: radial-gradient(circle at 38% 32%, rgba(255, 233, 210, .42), rgba(236, 178, 140, .16) 48%, transparent 72%);
+    background: radial-gradient(circle at 38% 32%, rgba(214, 194, 168, .30), rgba(214, 194, 168, .12) 48%, transparent 72%);
   }
   .fabric-3 i {
-    background: linear-gradient(170deg, rgba(255, 214, 158, .32), rgba(255, 236, 204, .1) 60%, transparent);
+    background: linear-gradient(170deg, rgba(255, 250, 240, .6), rgba(250, 243, 232, .22) 60%, transparent);
     animation-duration: 17s;
     animation-delay: -5s;
   }
@@ -106,7 +106,7 @@
     aspect-ratio: 1;
     opacity: var(--o, 0);
     transform: translate(-50%, -50%) translate3d(calc(var(--tx, 0) * 1px), calc(var(--ty, 0) * 1px), 0) scale(var(--s, 1)) rotate(calc(var(--r, 0) * 1deg));
-    filter: drop-shadow(0 0 26px rgba(255, 226, 170, .6)) blur(calc(var(--b, 14) * 1px));
+    filter: drop-shadow(0 0 22px rgba(224, 174, 116, .38)) blur(calc(var(--b, 14) * 1px));
     will-change: transform, opacity, filter;
   }
   .motif svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -245,12 +245,12 @@
     height: 40px;
     padding: 0 16px 0 13px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, .62);
-    background: rgba(255, 249, 238, .36);
-    -webkit-backdrop-filter: blur(16px) saturate(1.25);
-    backdrop-filter: blur(16px) saturate(1.25);
-    box-shadow: 0 10px 28px -14px rgba(110, 74, 42, .5), inset 0 1px 0 rgba(255, 255, 255, .8);
-    color: #4a3527;
+    border: 1px solid rgba(120, 100, 80, .16);
+    background: rgba(255, 252, 246, .56);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 10px 26px -16px rgba(120, 95, 70, .38), inset 0 1px 0 rgba(255, 255, 255, .9);
+    color: #4a3a2d;
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 600;
@@ -258,7 +258,7 @@
     cursor: pointer;
     transition: background-color .35s ease, transform .35s var(--ease), box-shadow .35s var(--ease);
   }
-  .sound-toggle:hover { background: rgba(255, 249, 238, .58); transform: translateY(-1px); }
+  .sound-toggle:hover { background: rgba(255, 253, 248, .82); transform: translateY(-1px); }
   .sound-bars {
     display: inline-flex;
     align-items: center;
@@ -334,8 +334,8 @@
     transform: translateX(-50%);
     padding: 8px 16px;
     border-radius: 999px;
-    border: 1px solid rgba(74, 55, 41, .18);
-    background: rgba(255, 249, 238, .32);
+    border: 1px solid rgba(74, 55, 41, .16);
+    background: rgba(255, 252, 246, .52);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     color: var(--umber-soft);
@@ -348,7 +348,7 @@
     transition: background-color .3s ease;
   }
   .back-top.is-live { pointer-events: auto; }
-  .back-top:hover { background: rgba(255, 249, 238, .55); }
+  .back-top:hover { background: rgba(255, 253, 248, .85); }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 680px) {
@@ -395,14 +395,14 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="mGradL" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff8e9"/>
-      <stop offset=".5" stop-color="#ffe3b8"/>
-      <stop offset="1" stop-color="#f2b97c"/>
+      <stop offset="0" stop-color="#ffe6c2"/>
+      <stop offset=".5" stop-color="#efba7e"/>
+      <stop offset="1" stop-color="#dd9a5d"/>
     </linearGradient>
     <radialGradient id="mGradR" cx=".35" cy=".3" r=".85">
-      <stop offset="0" stop-color="#fffaf0"/>
-      <stop offset=".55" stop-color="#ffe0ac" stop-opacity=".92"/>
-      <stop offset="1" stop-color="#eda96a" stop-opacity=".6"/>
+      <stop offset="0" stop-color="#fff0d8"/>
+      <stop offset=".55" stop-color="#f3c68d" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#e0a064" stop-opacity=".72"/>
     </radialGradient>
     <filter id="mGlow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="2.4" result="b"/>
@@ -718,12 +718,12 @@
       '  float wB = win(pr, 0.50, 0.59, 0.67, 0.77);',
       '  float wF = smoothstep(0.70, 0.82, pr);',
 
-      '  vec3 col = mix(vec3(0.67, 0.55, 0.44), vec3(0.75, 0.60, 0.46), smoothstep(0.0, 0.2, pr));',
-      '  col = mix(col, vec3(0.82, 0.64, 0.45), smoothstep(0.14, 0.30, pr));',
-      '  col = mix(col, vec3(0.70, 0.52, 0.37), smoothstep(0.32, 0.46, pr));',
-      '  col = mix(col, vec3(0.90, 0.72, 0.50), smoothstep(0.50, 0.64, pr));',
-      '  col = mix(col, vec3(0.962, 0.902, 0.804), smoothstep(0.68, 0.84, pr));',
-      '  col = mix(col, vec3(0.972, 0.936, 0.878), smoothstep(0.84, 0.98, pr));',
+      '  vec3 col = mix(vec3(0.940, 0.918, 0.880), vec3(0.962, 0.945, 0.912), smoothstep(0.0, 0.2, pr));',
+      '  col = mix(col, vec3(0.960, 0.938, 0.898), smoothstep(0.14, 0.30, pr));',
+      '  col = mix(col, vec3(0.936, 0.912, 0.870), smoothstep(0.32, 0.46, pr));',
+      '  col = mix(col, vec3(0.974, 0.957, 0.926), smoothstep(0.50, 0.64, pr));',
+      '  col = mix(col, vec3(0.970, 0.953, 0.926), smoothstep(0.68, 0.84, pr));',
+      '  col = mix(col, vec3(0.973, 0.958, 0.933), smoothstep(0.84, 0.98, pr));',
 
       '  // 1. Window light — sheer curtain, angled beams',
       '  if (wW > 0.002) {',
@@ -733,11 +733,15 @@
       '    float c2 = fbm(vec2(rp.x * 7.0 - t * 0.02, rp.y * 2.0));',
       '    float beams = smoothstep(0.45, 0.78, c1) * (0.75 + 0.25 * sin(c2 * 6.283));',
       '    float fall = smoothstep(1.15, 0.1, uv.y) * smoothstep(-0.15, 0.45, uv.x + (1.0 - uv.y) * 0.4);',
-      '    col += vec3(1.0, 0.88, 0.68) * beams * fall * wW * 0.62;',
+      '    float beam = beams * fall * wW;',
+      '    float shade = fbm(vec2(uv.x * 1.8 + 2.0, uv.y * 1.4 - t * 0.015));',
+      '    col *= mix(vec3(1.0), vec3(0.900, 0.872, 0.832), wW * (0.30 + 0.34 * smoothstep(0.45, 0.75, shade)) * (1.0 - beams * fall * 0.75));',
+      '    col = mix(col, vec3(1.0, 0.984, 0.948), beam * 0.62);',
+      '    col += vec3(1.0, 0.955, 0.88) * beam * 0.07;',
       '    float edge = smoothstep(0.02, 0.0, abs(uv.x * 0.65 + uv.y * 0.55 - 0.62 + 0.02 * sin(t * 0.2)));',
-      '    col *= 1.0 - 0.07 * edge * wW;',
+      '    col *= 1.0 - 0.04 * edge * wW;',
       '    float glow = exp(-length((uv - vec2(0.05, 0.95)) * vec2(1.0, 1.2)) * 2.4);',
-      '    col += vec3(1.0, 0.92, 0.76) * glow * wW * 0.35;',
+      '    col = mix(col, vec3(1.0, 0.985, 0.95), glow * wW * 0.45);',
       '  }',
 
       '  // 2. Tabletop — warm pools of light, long soft shadows',
@@ -745,29 +749,33 @@
       '    float caus = fbm(vec2(lop.x * 3.4 + mo.x * 0.2, lop.y * 5.2 + t * 0.03));',
       '    float pool = smoothstep(0.42, 0.8, caus);',
       '    float mask = smoothstep(0.62, 0.05, length((uv - vec2(0.52, 0.52)) * vec2(1.05, 1.35)));',
-      '    col = mix(col, col * vec3(0.78, 0.66, 0.55), wT * 0.35);',
-      '    col += vec3(1.0, 0.86, 0.62) * pool * mask * wT * 0.85;',
+      '    float poolMask = pool * mask;',
       '    float sh = fbm(vec2(lop.x * 2.0 + 3.0, lop.y * 0.8));',
-      '    col *= 1.0 - 0.16 * wT * smoothstep(0.45, 0.8, sh);',
+      '    float shadowZone = smoothstep(0.45, 0.8, sh);',
+      '    col *= mix(vec3(1.0), vec3(0.900, 0.870, 0.826), wT * (0.28 + 0.38 * shadowZone));',
+      '    col = mix(col, vec3(1.0, 0.986, 0.950), poolMask * wT * 0.68);',
+      '    col += vec3(1.0, 0.95, 0.86) * poolMask * wT * 0.08;',
       '    float streak = smoothstep(0.16, 0.0, abs(lop.y - 0.12 - lop.x * 0.35));',
-      '    col += vec3(1.0, 0.9, 0.7) * streak * wT * 0.28;',
+      '    col = mix(col, vec3(1.0, 0.987, 0.952), streak * wT * 0.5);',
       '    float edgeY = smoothstep(0.62, 0.72, uv.y + 0.08 * uv.x);',
-      '    col *= 1.0 - 0.20 * wT * edgeY;',
+      '    col *= 1.0 - 0.065 * wT * edgeY;',
       '  }',
 
       '  // 3. Deep room — a corridor of light receding',
       '  if (wD > 0.002) {',
       '    float rad = length(lop * vec2(1.0, 1.25));',
       '    vec2 d = lop / max(length(lop), 0.0001);',
-      '    col *= 1.0 - wD * 0.42 * smoothstep(0.12, 0.72, rad);',
-      '    float core = exp(-rad * rad * 9.0);',
-      '    col += vec3(1.0, 0.84, 0.6) * core * wD * 0.75;',
+      '    col *= mix(vec3(1.0), vec3(0.838, 0.798, 0.744), wD * smoothstep(0.10, 0.78, rad));',
+      '    float core = exp(-rad * rad * 7.5);',
+      '    col = mix(col, vec3(1.0, 0.988, 0.955), core * wD * 0.9);',
+      '    col += vec3(1.0, 0.94, 0.82) * core * wD * 0.06;',
       '    float rays = fbm(d * 2.6 + vec2(rad * 2.0 - t * 0.06, rad * 1.3));',
-      '    col += vec3(1.0, 0.88, 0.66) * smoothstep(0.52, 0.88, rays) * smoothstep(0.85, 0.08, rad) * wD * 0.42;',
+      '    float rayMask = smoothstep(0.52, 0.88, rays) * smoothstep(0.9, 0.08, rad);',
+      '    col = mix(col, vec3(1.0, 0.986, 0.95), rayMask * wD * 0.58);',
       '    float rings = fbm(d * 1.6 + vec2(rad * 4.5 - t * 0.05, -rad * 3.0));',
-      '    col += vec3(1.0, 0.9, 0.72) * smoothstep(0.6, 0.9, rings) * smoothstep(0.9, 0.2, rad) * smoothstep(0.05, 0.25, rad) * wD * 0.22;',
+      '    col += vec3(1.0, 0.95, 0.86) * smoothstep(0.6, 0.9, rings) * smoothstep(0.9, 0.2, rad) * smoothstep(0.05, 0.25, rad) * wD * 0.08;',
       '    float farGlow = exp(-length((uv - vec2(0.5, 0.44 + mo.y * 0.02)) * vec2(1.4, 1.8)) * 4.0);',
-      '    col += vec3(1.0, 0.93, 0.78) * farGlow * wD * 0.55;',
+      '    col = mix(col, vec3(1.0, 0.988, 0.955), farGlow * wD * 0.55);',
       '  }',
 
       '  // 4. Surrounded — light gathering from all sides',
@@ -776,24 +784,27 @@
       '    vec2 d = lop / max(r, 0.0001);',
       '    float surrounding = smoothstep(0.3, 0.9, r);',
       '    float swirl = fbm(d * 1.8 + vec2(r * 2.6 - t * 0.08, -r * 1.9));',
-      '    col = mix(col, vec3(0.88, 0.72, 0.50), wB * 0.35);',
-      '    col += vec3(1.0, 0.82, 0.56) * (0.25 + 0.75 * swirl) * wB * (0.2 + 0.7 * surrounding) * 0.30;',
+      '    float shade = smoothstep(0.2, 0.75, swirl) * (1.0 - surrounding);',
+      '    col *= mix(vec3(1.0), vec3(0.912, 0.884, 0.842), wB * shade * 1.15);',
+      '    col = mix(col, vec3(1.0, 0.988, 0.952), wB * (0.42 + 0.36 * surrounding));',
+      '    col += vec3(1.0, 0.925, 0.81) * (0.25 + 0.75 * swirl) * wB * surrounding * 0.075;',
       '    float bloom = exp(-r * r * 3.2);',
-      '    col += vec3(1.0, 0.86, 0.64) * bloom * wB * 0.22;',
+      '    col += vec3(1.0, 0.965, 0.89) * bloom * wB * 0.07;',
       '    float halo = exp(-pow((r - (0.5 + 0.03 * sin(t * 0.25))) * 4.0, 2.0));',
-      '    col += vec3(1.0, 0.84, 0.60) * halo * wB * 0.12;',
+      '    col += vec3(1.0, 0.93, 0.82) * halo * wB * 0.06;',
       '  }',
 
       '  // 5. Scatter — dissolve into quiet warmth',
       '  if (wF > 0.002) {',
       '    float calm = smoothstep(0.70, 0.96, pr);',
-      '    col = mix(col, vec3(0.972, 0.936, 0.878), calm * 0.82);',
+      '    col = mix(col, vec3(0.973, 0.958, 0.933), calm * 0.86);',
       '    float rem = fbm(lop * 1.4 + vec2(-t * 0.02, t * 0.015));',
       '    float wisp = smoothstep(0.45, 0.85, rem) * (1.0 - smoothstep(0.9, 1.0, pr));',
-      '    col += vec3(1.0, 0.86, 0.64) * wisp * wF * 0.18;',
+      '    col *= 1.0 - wF * (1.0 - calm) * 0.045 * smoothstep(0.4, 0.8, rem);',
+      '    col = mix(col, vec3(1.0, 0.986, 0.956), wisp * wF * 0.12);',
       '  }',
 
-      '  col *= 0.86 + 0.14 * smoothstep(1.25, 0.25, length((uv - 0.5) * vec2(1.05, 1.0)));',
+      '  col *= 0.945 + 0.055 * smoothstep(1.25, 0.25, length((uv - 0.5) * vec2(1.05, 1.0)));',
 
       '  // Dust motes in the light',
       '  float dustAmt = (1.0 - wF) * (0.25 + wW * 0.8 + wT * 0.5 + wD * 0.45 + wB * 0.3);',
@@ -810,10 +821,10 @@
       '      float speck = smoothstep(0.09, 0.0, length(f - off)) * step(0.82, h);',
       '      dust += speck * tw;',
       '    }',
-      '    col += vec3(1.0, 0.92, 0.76) * dust * dustAmt * 0.28;',
+      '    col = mix(col, vec3(0.92, 0.80, 0.63), clamp(dust * dustAmt * 0.30, 0.0, 0.6));',
       '  }',
 
-      '  col += (hash(gl_FragCoord.xy + fract(t) * 61.0) - 0.5) * 0.018;',
+      '  col += (hash(gl_FragCoord.xy + fract(t) * 61.0) - 0.5) * 0.014;',
       '  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);',
       '}'
     ].join('\n');
