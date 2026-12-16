@@ -212,6 +212,7 @@
 
   <footer class="foot">
     <span>域名有效期至 2126 年，无续费。</span>
+    <span><a href="/home.html">个人主页 →</a></span>
     <span>另一入口：<a id="sibling" href="https://loc.cc">loc.cc</a></span>
   </footer>
 </div>
@@ -224,6 +225,11 @@
     "love.cmd.page": { name: "love", tld: ".cmd.page", sibling: null }
   };
   var host = location.hostname.toLowerCase();
+  // zhulianghao.loc.cc 直达个人主页，其余域名保留本页
+  if (host === "zhulianghao.loc.cc") {
+    location.replace("/home.html");
+    return;
+  }
   var dot = host.indexOf(".");
   var site = sites[host] || (dot > 0
     ? { name: host.slice(0, dot), tld: host.slice(dot), sibling: null }

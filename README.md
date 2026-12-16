@@ -13,10 +13,28 @@
 ```
 .
 ├── CNAME       # GitHub Pages 自定义域名
-├── index.html  # 单页站点（内联 CSS / JS，无外部依赖）
+├── index.html  # 极简首页（域名信息 / 导航入口）
+├── home.html   # 个人主页（单文件，内联 CSS / JS，无外部依赖）
 ├── LICENSE
 └── README.md
 ```
+
+## 个人主页（home.html）
+
+- 访问路径：`/home.html`；`zhulianghao.loc.cc` 会自动跳转到该页面，`love.cmd.page`、`yuanbao.loc.cc` 仍显示极简首页。
+- 风格：ScreenBench `editorial`（暖黑纸面 `#14120f` + 象牙白 `#efe8dc` + 香槟金 `#d9b98c`）结合 Scrolltide 的滚动叙事（首屏字标滚动变换、经历时间线随滚动自绘）。
+- 版块：Hero → 关于 → 项目 → 经历 → 联系页脚。
+- **修改个人信息**：只需编辑 `home.html` 底部 `<script>` 里的 `SITE_DATA` 对象（姓名、简介、标签、数据、项目、经历、联系方式），页面其余部分都由它渲染。
+- 已适配移动端，支持 `prefers-reduced-motion` 降级。
+
+### 替换真实资料清单
+
+- `SITE_DATA.name` / `SITE_DATA.monogram`：显示名与头像字母
+- `SITE_DATA.hero`：首屏标题与简介
+- `SITE_DATA.about`：关于段落、标签、数字统计
+- `SITE_DATA.work.projects`：示例项目（标题、描述、标签、链接，默认指向 GitHub 主页）
+- `SITE_DATA.journey.items`：经历时间线
+- `SITE_DATA.contact`：邮箱占位 `hi@love.cmd.page` 等联系方式
 
 ## 本地预览
 
