@@ -18,3 +18,9 @@
 .env
 .env.*
 !.env.example
+
+# Third-party tools unpacked locally (not part of the site)
+ai-studio-skill-main/
+ai-studio-skill-main.zip
+screenbench-main/
+screenbench-main.zip
