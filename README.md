@@ -1,37 +1,36 @@
 # love-landing
 
-个人主页站点，托管在 GitHub Pages，自定义域名为 [love.cmd.page](https://love.cmd.page)。
+「爱」主题光影展示站点，托管在 GitHub Pages，自定义域名为 [love.cmd.page](https://love.cmd.page)。
 
-- `https://love.cmd.page/` / `https://zhulianghao.loc.cc/` → 直接展示个人主页
-- `https://yuanbao.loc.cc/` / `https://loc.cc/` → 自动跳转到 `/landing.html`，展示原极简域名页
+- `https://love.cmd.page/` → 直接打开「爱」主题光影首页
+- `https://yuanbao.loc.cc/` / `https://loc.cc/` → 如需访问旧极简域名页，可打开 `/landing.html`
 
 ## 目录结构
 
 ```
 .
-├── CNAME         # GitHub Pages 自定义域名
-├── index.html    # 个人主页（根路径默认页面，单文件，内联 CSS / JS，无外部依赖）
-├── landing.html  # 原极简域名页（供 yuanbao.loc.cc / loc.cc 使用）
+├── CNAME                 # GitHub Pages 自定义域名
+├── index.html            # 「爱」主题光影首页（根路径默认页面，单文件，内联 CSS / JS，无外部依赖）
+├── landing.html          # 原极简域名页
+├── love-website-design.md # 设计文档
 ├── LICENSE
 └── README.md
 ```
 
-## 个人主页（index.html）
+## 「爱」主题首页（index.html）
 
-- 访问路径：根路径 `/` 直接展示个人主页，无需 `/home` 等子路径；在 `index.html` 中根据域名把 `yuanbao.loc.cc`、`loc.cc` 转到 `/landing.html`。
-- 风格：暗色极光 + 液态玻璃 —— 参考 ScreenBench `aurora / optics / paper / waylight` 的磨砂玻璃层次与玻璃 dock，结合 Scrolltide `drop-a-line / fluxora / glacier` 的光影与悬浮玻璃导航。背景为原生 WebGL2 极光流光（随鼠标与滚动变化），导航、内容面板、项目卡片、经历时间线均为 `backdrop-filter` 玻璃材质，点击项目卡片会弹出磨砂玻璃模态详情层。
-- 版块：Hero（玻璃球 + 渐变流光字标）→ 关于 → 项目（可点击打开玻璃模态）→ 经历（渐变光轨自绘）→ 联系页脚。
-- **修改个人信息**：只需编辑 `index.html` 底部 `<script>` 里的 `SITE_DATA` 对象（姓名、简介、标签、数据、项目、经历、联系方式），页面其余部分都由它渲染。
-- 已适配移动端；支持 `prefers-reduced-motion` 降级（静态背景、关闭动效）；WebGL2 不可用时自动回退到 CSS 极光渐变背景。
+按 [love-website-design.md](love-website-design.md) 制作：一个只做展示的静态单页，以「柔和的暖白光洒进房间」为意象，用滚动镜头串联五个空间。
 
-### 替换真实资料清单
-
-- `SITE_DATA.name` / `SITE_DATA.monogram`：显示名与头像字母
-- `SITE_DATA.hero`：首屏标题与简介
-- `SITE_DATA.about`：关于段落、标签、数字统计
-- `SITE_DATA.work.projects`：示例项目（标题、分类、描述、玻璃模态中的 `detail` 长描述与 `points` 要点、标签、链接，默认指向 GitHub 主页）
-- `SITE_DATA.journey.items`：经历时间线
-- `SITE_DATA.contact`：邮箱占位 `hi@love.cmd.page` 等联系方式
+- **滚动叙事**：窗边的光 → 桌面上的光影 → 房间深处的光 → 被光完全包围 → 慢慢散开结束。每个空间配有简短的中文诗句，随滚动轻柔出现、淡出。
+- **光影图案**：三叶草、戒指、风车、牵手、拥抱、接吻由暖光与阴影渐渐显形，每个空间 1–2 个，不直接硬描。
+- **光影与材质**：原生 WebGL2 全屏着色器实时绘制窗边光束、桌面光斑、深处光廊、四周包围的暖光与散开的余韵；叠加薄纱 / 玻璃质感的柔光层与浮尘颗粒。配色保持低饱和的暖白、蜜色与琥珀，避免过曝的塑料渐变。
+- **交互**：
+  - 滚动：分层视差与光线推移，像移动的电影镜头；
+  - 鼠标：光线随指针轻轻偏移，不绑定其他鼠标事件；
+  - 风声：极轻的远处风声环境音（Web Audio 程序合成，无音频文件），右上角按钮可随时开关。浏览器禁止自动播放时，会在首次点击 / 按键 / 触摸时尝试开启，也可直接点击按钮。
+- **结尾**：光慢慢包围画面，最后一句轻轻浮现再淡出，留下安静的暖白。
+- **降级与适配**：适配手机与桌面；支持 `prefers-reduced-motion`（关闭动画、光斑跟随与模糊位移，保留滚动叙事）；WebGL2 不可用时回退到 CSS 暖光渐变背景。
+- **修改文案 / 图案**：文案直接写在 `index.html` 的 `<main class="story">` 中；图案在 `.stage` 内的 `.motif` SVG 里，出现区间在脚本的 `MOTIF_CONFIG` 中调整。
 
 ## 本地预览
 
@@ -41,7 +40,7 @@
 python3 -m http.server 8000
 ```
 
-然后访问 <http://localhost:8000/> 查看个人主页，<http://localhost:8000/landing.html> 查看原极简页。如需预览某个域名对应的效果，可通过本地 hosts 映射测试。
+然后访问 <http://localhost:8000/> 查看「爱」主题首页，<http://localhost:8000/landing.html> 查看原极简页。
 
 ## 部署
 
